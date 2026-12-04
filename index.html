@@ -18,6 +18,26 @@ h2.qtitle{font-size:1.05rem;margin-top:0}
 .current-address .address-region .rep-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .current-address [data-q].invalid .input{border-color:var(--err)}
 .current-address .error:empty{display:none}
+
+/* iOS date controls otherwise add padding outside their declared width. */
+input.input[type="date"],
+input.input[type="month"] {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  /* Match a single line of text plus the shared vertical padding and border. */
+  height: calc(1.6em + 26px);
+  margin: 0;
+}
+input.input[type="date"]::-webkit-date-and-time-value,
+input.input[type="month"]::-webkit-date-and-time-value {
+  min-height: 1.25em;
+  margin: 0;
+  text-align: start;
+}
 </style><style>
 .question-title-with-sample {
   display: flex;
