@@ -19,6 +19,29 @@ h2.qtitle{font-size:1.05rem;margin-top:0}
 .current-address [data-q].invalid .input{border-color:var(--err)}
 .current-address .error:empty{display:none}
 
+.input, .select {
+  min-height: calc(1.6em + 26px);
+}
+.review-pairs dd {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .select {
+    /* Use the shared box height while keeping the device's select menu. */
+    -webkit-appearance: none;
+    appearance: none;
+    padding-inline-end: 32px;
+    background-image: linear-gradient(45deg, transparent 50%, #53647a 50%),
+      linear-gradient(135deg, #53647a 50%, transparent 50%);
+    background-position: right 17px center, right 12px center;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .current-address .address-region .rep-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* iOS date controls otherwise add padding outside their declared width. */
 input.input[type="date"],
 input.input[type="month"] {
